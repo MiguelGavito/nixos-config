@@ -1,4 +1,5 @@
 {
+  pkgsUnstable,
   config,
   pkgs,
   ...
@@ -23,7 +24,7 @@
   
   environment.systemPackages = with pkgs; [
     # conexion a labahia
-    tailscale
+    pkgsUnstable.tailscale
     
     # nordvpn 
     wireguard-tools
