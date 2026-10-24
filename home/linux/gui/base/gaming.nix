@@ -1,10 +1,11 @@
 {
   pkgs,
+  pkgsUnstable,
   ...
 }: {
   home.packages = with pkgs; [
     bottles
-    # heroic
+    pkgsUnstable.heroic
     lutris
     hytale-launcher
     # deadlock-mod-manager
