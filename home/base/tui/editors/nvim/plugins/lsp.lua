@@ -17,7 +17,6 @@ local on_attach = function(_, bufnr)
   bufmap('<leader>S', require('telescope.builtin').lsp_dynamic_workspace_symbols, 'Workspace symbols')
 
   bufmap('K', vim.lsp.buf.hover, 'Hover info')
-    
   bufmap('gd', vim.diagnostic.open_float, 'show diagnostic')
   bufmap('<leader>d', require('telescope.builtin').diagnostics,  'Show diagnostic of all')
 
@@ -53,13 +52,13 @@ vim.lsp.config('nil_ls', {
 
 -- C/C++ LSP (clangd, native API)
 vim.filetype.add({
-  extension = {
-    h = 'c',
+  pattern = {
+    [".*/include/.*%.h"] = "c",
   },
 })
 vim.lsp.config('clangd', {
   cmd = { 'clangd' },
-  filetypes = { 'c', 'cpp', 'cc', 'cxx', 'hpp' },
+  filetypes = { 'c', 'cpp', 'cc', 'cxx', 'h','hpp' },
   capabilities = capabilities,
 })
 
