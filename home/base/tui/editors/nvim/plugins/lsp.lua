@@ -52,9 +52,14 @@ vim.lsp.config('nil_ls', {
 })
 
 -- C/C++ LSP (clangd, native API)
+vim.filetype.add({
+  extension = {
+    h = 'c',
+  },
+})
 vim.lsp.config('clangd', {
   cmd = { 'clangd' },
-  filetypes = { 'c', 'cpp', 'cc', 'cxx', 'h', 'hpp' },
+  filetypes = { 'c', 'cpp', 'cc', 'cxx', 'hpp' },
   capabilities = capabilities,
 })
 
