@@ -186,6 +186,10 @@ binds {
     Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
     Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
 
+    // Mirror the window for HDMI
+    Mod+P repeat=false {
+      spawn "wl-mirror" "--fullscreen-output" "HDMI-A-1" "--fullscreen" "eDP-1";
+    }
 
 
     // Workspaces

@@ -17,6 +17,7 @@ in {
     # Optional: Niri-specific packages or settings
     home.packages = with pkgs; [
       # Add Niri-specific tools here if needed
+      wl-mirror
     ];
   };
 }
