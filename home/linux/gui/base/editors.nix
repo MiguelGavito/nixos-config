@@ -42,4 +42,7 @@
     flutter
     jdk17
   ];
+  home.sessionVariables = {
+    JAVA_HOME = "${pkgs.jdk17}";
+  };
 }
