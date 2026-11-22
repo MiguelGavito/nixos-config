@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  pkgsUnstable,
   ...
 }: {
   programs.vscode = {
@@ -36,7 +37,7 @@
 
   # Android development
   home.packages = with pkgs; [
-    android-studio
-    android-tools
+    pkgsUnstable.android-studio
+    pkgsUnstable.android-tools
   ];
 }
