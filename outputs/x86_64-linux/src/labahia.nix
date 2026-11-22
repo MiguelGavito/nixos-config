@@ -24,6 +24,7 @@ in {
         home.stateVersion = "25.11";
         programs.home-manager.enable = true;
         nixpkgs.config.allowUnfree = true;
+        nixpkgs.config.android_sdk.accept_license = true;
       }
     ];
   };

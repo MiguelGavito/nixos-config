@@ -20,7 +20,7 @@
     package = pkgs.docker_29;
   };
 
-  users.users.miguelagg.extraGroups = [ "docker" ];
+  users.users.miguelagg.extraGroups = [ "docker" "kvm"];
 
   programs.zoom-us.enable = true;
   

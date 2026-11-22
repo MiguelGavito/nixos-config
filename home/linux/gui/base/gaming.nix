@@ -9,6 +9,6 @@
     lutris
     hytale-launcher
     # deadlock-mod-manager
-    ankama-launcher
+    pkgsUnstable.ankama-launcher
   ];
 }

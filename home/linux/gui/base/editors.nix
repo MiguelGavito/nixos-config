@@ -33,4 +33,10 @@
       pkief.material-icon-theme
     ];
   };
+
+  # Android development
+  environment.systemPackages = with pkgs; [
+    android-studio
+    android-tools
+  ];
 }
