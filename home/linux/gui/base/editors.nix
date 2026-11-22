@@ -35,7 +35,7 @@
   };
 
   # Android development
-  environment.systemPackages = with pkgs; [
+  home.packages = with pkgs; [
     android-studio
     android-tools
   ];
