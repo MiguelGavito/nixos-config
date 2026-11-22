@@ -1,7 +1,7 @@
 # Edit this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
-{...}: {
+{pkgs, ...}: {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -17,6 +17,29 @@
 
   # What shell is used systemwide
   programs.zsh.enable = true;
+
+  # Permitir ejecutar binarios Linux externos (Android Emulator, etc.)
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
+      glib
+      libGL
+      libx11
+      libxext
+      libxrender
+      libxi
+      libxcb
+      libxkbcommon
+      fontconfig
+      freetype
+      alsa-lib
+      nspr
+      nss
+      dbus
+    ];
+  };
 
   # Desktop selection is now handled in outputs/x86_64-linux/src/elnavio.nix
   # This allows both GNOME and Niri to be installed and selectable at GDM login
