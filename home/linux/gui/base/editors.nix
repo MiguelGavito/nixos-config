@@ -39,5 +39,6 @@
   home.packages = with pkgs; [
     pkgsUnstable.android-studio
     pkgsUnstable.android-tools
+    flutter
   ];
 }
