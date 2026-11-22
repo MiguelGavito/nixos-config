@@ -40,5 +40,6 @@
     pkgsUnstable.android-studio
     pkgsUnstable.android-tools
     flutter
+    jdk17
   ];
 }
