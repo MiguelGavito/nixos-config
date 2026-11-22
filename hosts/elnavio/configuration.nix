@@ -35,6 +35,7 @@
       fontconfig
       freetype
       alsa-lib
+      libpulseaudio
       nspr
       nss
       dbus
