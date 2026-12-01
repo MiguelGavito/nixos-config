@@ -36,6 +36,7 @@
       freetype
       alsa-lib
       libpulseaudio
+      libpng
       nspr
       nss
       dbus

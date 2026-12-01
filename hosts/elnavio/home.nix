@@ -15,7 +15,11 @@
   # GNOME-specific settings (active when using GNOME session)
   dconf.settings = {
     "org/gnome/desktop/interface" = {
-      cursor-theme = "Adwaita";
+      # Icon theme
+      icon-theme = "Adwaita";
+
+      # Cursor theme
+      cursor-theme = "Atwaita";
       cursor-size = 24;
     };
 
