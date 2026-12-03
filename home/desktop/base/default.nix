@@ -11,7 +11,7 @@
     fuzzel
     waybar
     wofi
-    mako
+    # mako
     swaybg
     grim
     slurp
@@ -38,19 +38,19 @@
       Install = {WantedBy = ["graphical-session.target"];};
     };
 
-    mako = {
-      Unit = {
-        Description = "Mako notification daemon";
-        After = ["graphical-session.target"];
-        # Only start in Wayland sessions
-        ConditionEnvironment = "XDG_SESSION_TYPE=wayland";
-      };
-      Service = {
-        ExecStart = "${pkgs.mako}/bin/mako";
-        Restart = "on-failure";
-      };
-      Install = {WantedBy = ["graphical-session.target"];};
-    };
+    # mako = {
+    #   Unit = {
+    #     Description = "Mako notification daemon";
+    #     After = ["graphical-session.target"];
+    #     # Only start in Wayland sessions
+    #     ConditionEnvironment = "XDG_SESSION_TYPE=wayland";
+    #   };
+    #   Service = {
+    #     ExecStart = "${pkgs.mako}/bin/mako";
+    #     Restart = "on-failure";
+    #   };
+    #   Install = {WantedBy = ["graphical-session.target"];};
+    # };
 
     swaybg = {
       Unit = {

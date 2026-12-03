@@ -8,7 +8,7 @@ let
   cfg = config.modules.linux.wayland;
   hyprEnabled = (config.modules.desktop.hyprland.enable or false);
   niriEnabled = (config.modules.desktop.niri.enable or false);
-  noctaliaEnabled = (config.modules.desktop.niri.enable or false); # Noctalia runs on Niri
+  noctaliaEnabled = niriEnabled;
 in
 {
   # Avoid referencing `config` inside `imports` (it triggers infinite recursion).
@@ -26,20 +26,19 @@ in
     # This should ONLY be enabled for wayland compositors, NOT for KDE
 
     # Install packages
-    home.packages = with pkgs; [
-      fuzzel
-      waybar
-      wofi
-      mako
-      swaybg
-      grim
-      slurp
-      brightnessctl
-      pamixer
-      playerctl
-      swaylock
-      networkmanagerapplet
-    ];
+  home.packages = with pkgs; [
+    fuzzel
+    waybar
+    wofi
+    swaybg
+    grim
+    slurp
+    brightnessctl
+    pamixer
+    playerctl
+    swaylock
+    networkmanagerapplet
+  ];
 
     # Autostart services via systemd user (ONLY for Wayland sessions)
     systemd.user.services = {
@@ -56,20 +55,20 @@ in
         };
         Install = {WantedBy = ["graphical-session.target"];};
       };
-
-      mako = lib.mkIf (!noctaliaEnabled) {
-        Unit = {
-          Description = "Mako notification daemon";
-          After = ["graphical-session.target"];
-          # Only start in Wayland sessions
-          ConditionEnvironment = "XDG_SESSION_TYPE=wayland";
-        };
-        Service = {
-          ExecStart = "${pkgs.mako}/bin/mako";
-          Restart = "on-failure";
-        };
-        Install = {WantedBy = ["graphical-session.target"];};
-      };
+      #
+      # mako = lib.mkIf (!noctaliaEnabled) {
+      #   Unit = {
+      #     Description = "Mako notification daemon";
+      #     After = ["graphical-session.target"];
+      #     # Only start in Wayland sessions
+      #     ConditionEnvironment = "XDG_SESSION_TYPE=wayland";
+      #   };
+      #   Service = {
+      #     ExecStart = "${pkgs.mako}/bin/mako";
+      #     Restart = "on-failure";
+      #   };
+      #   Install = {WantedBy = ["graphical-session.target"];};
+      # };
 
       swaybg = {
         Unit = {
@@ -133,7 +132,7 @@ in
       "waybar/config".source = ./waybar/config.jsonc;
       "waybar/style.css".source = ./waybar/style.css;
       "waybar/scripts/launch.sh".source = ./waybar/scripts/launch.sh;
-      "mako/config".source = ./mako/config;
+      # "mako/config".source = ./mako/config;
     };
 
     # Wallpaper management with home-manager

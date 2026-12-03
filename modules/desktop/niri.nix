@@ -37,7 +37,7 @@
       kitty
       swaylock
       swayidle
-      mako
+      # mako
       swaybg
       xwayland-satellite
       wl-clipboard
