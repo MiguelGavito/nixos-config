@@ -1,12 +1,15 @@
 {...}: {
   services.openssh = {
-    enable = false;
+    enable = true;
+
     settings = {
       PasswordAuthentication = false; # solo llaves
       PermitRootLogin = "no";
       X11Forwarding = false;
-      AllowTcpForwarding = "no"; # pon "yes" si lo necesitas
+      AllowTcpForwarding = "yes"; # pon "yes" si lo necesitas
+      AllowUsers = [ "miguelagg"];
     };
+    
     openFirewall = false; # mantenlo cerrado salvo que lo uses
   };
 }

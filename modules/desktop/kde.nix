@@ -1,3 +1,4 @@
+
 {
   config,
   lib,
@@ -8,24 +9,19 @@
 
   config = lib.mkIf config.desktops.kde.enable {
     services.xserver.enable = true;
-    services.displayManager.sddm.enable = true;
     services.desktopManager.plasma6.enable = true;
-    programs.hyprland.enable = false;
+
     xdg.portal.enable = true;
 
-    # Use GNOME Keyring instead of KWallet (less annoying)
+    # Keep GNOME Keyring for now, as in the existing setup.
     services.gnome.gnome-keyring.enable = true;
 
-    # Disable KWallet by excluding it from the default packages
+    programs.ssh.askPassword = 
+      lib.mkForce "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       kwallet
       kwalletmanager
     ];
-
-    # check later
-    #environment.systemPackages = with pkgs; [
-    #  kdePackages.kate
-    #  kdePackages.konsole
-    #];
   };
 }

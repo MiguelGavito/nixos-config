@@ -10,7 +10,7 @@
     services.xserver.enable = true;
 
     #services.displayManager.sddm.enable = false;
-    services.displayManager.gdm.enable = true;
+    # services.displayManager.gdm.enable = true;
 
     #services.desktopManager.plasma6.enable = false;
     #services.desktopManager.gnome.enable = false;

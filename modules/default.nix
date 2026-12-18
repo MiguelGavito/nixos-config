@@ -16,5 +16,7 @@
     ./ssh.nix
     ./gaming.nix
     ./mozc.nix
+    ./remote-desktop.nix
+    ./power.nix
   ];
 }

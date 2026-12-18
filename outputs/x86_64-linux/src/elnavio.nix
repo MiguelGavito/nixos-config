@@ -31,7 +31,7 @@ let
         desktops.niri.enable = true;
         desktops.gnome.enable = true;
         desktops.hyprland.enable = false;  # Keep disabled for now
-        desktops.kde.enable = false;
+        desktops.kde.enable = true;
         
         services.displayManager.gdm.enable = true;
         
