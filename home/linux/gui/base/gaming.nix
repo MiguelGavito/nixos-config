@@ -8,7 +8,8 @@
     pkgsUnstable.heroic
     lutris
     hytale-launcher
-    # deadlock-mod-manager
+    pkgsUnstable.deadlock-mod-manager
     pkgsUnstable.ankama-launcher
+    prismlauncher
   ];
 }

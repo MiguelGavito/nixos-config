@@ -7,11 +7,10 @@
   programs.vscode = {
     enable = true;
     package = pkgs.vscode.fhs;
+
     profiles.default = {
-      userSettings = {
-        "editor.quickSuggestions" = false;
-        "editor.suggestOnTriggerCharacters" = false;
-      };
+      mutableUserSettings = true;
+
       extensions = with pkgs.vscode-extensions; [
         # Theme
         jdinhlife.gruvbox
